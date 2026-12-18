@@ -112,6 +112,6 @@
 
   .toggle-btn.active {
     background-color: var(--color-primary);
-    color: #ffffff;
+    color: var(--color-text-inverse);
   }
 </style>

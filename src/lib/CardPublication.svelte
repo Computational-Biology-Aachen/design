@@ -117,9 +117,9 @@
       <Link href={href}><Fa icon={faHome} />Website</Link>
     {/if}
     {#if doi != null}
-      <Link href="https://doi.org/{doi}"
-        ><Fa icon={faNewspaper} />Publication</Link
-      >
+      <Link href="https://doi.org/{doi}">
+        <Fa icon={faNewspaper} />Publication
+      </Link>
     {/if}
   </div>
 </div>
@@ -134,8 +134,8 @@
     transform: scale(1);
     transition: transform var(--transition-lift);
     box-shadow:
-      0px 18px 36px -18px rgba(0, 0, 0, 0.1),
-      0px 30px 45px -30px rgba(50, 50, 93, 0.25);
+      0px 18px 36px -18px var(--shadow-color),
+      0px 30px 45px -30px var(--shadow-color-tint);
     border-top: var(--card-publication-border-top-width) var(--color-primary)
       solid;
     border-radius: var(--card-publication-border-radius);
@@ -146,8 +146,8 @@
       transform: scale(1.03);
     }
     box-shadow:
-      0px 18px 36px -18px rgba(0, 0, 0, 0.4),
-      0px 30px 45px -30px rgba(50, 50, 93, 0.4);
+      0px 18px 36px -18px var(--shadow-color-strong),
+      0px 30px 45px -30px var(--shadow-color-tint-strong);
   }
   .inner {
     display: flex;
@@ -180,7 +180,11 @@
     background-color: var(--color-text);
   }
   .light {
-    background-color: color-mix(in srgb, var(--color-bg), white 10%);
+    background-color: color-mix(
+      in srgb,
+      var(--color-bg),
+      var(--color-surface) 10%
+    );
   }
   .primary {
     background-color: var(--color-surface);

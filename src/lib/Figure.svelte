@@ -55,7 +55,7 @@
     --figure-margin: var(--space-4, 16px) 0;
     --figure-img-radius: var(--radius-md, 6px);
     --figure-figcaption-gap: var(--space-2, 8px);
-    --figure-figcaption-color: var(--color-text-muted, #666);
+    --figure-figcaption-color: var(--color-text-muted);
     --figure-figcaption-size: 0.875rem;
     margin: var(--figure-margin);
     width: 100%;

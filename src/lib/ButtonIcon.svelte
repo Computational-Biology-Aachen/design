@@ -73,8 +73,10 @@
 >
   <Icon
     color="inherit"
-    fontSize="inherit">{icon}</Icon
+    fontSize="inherit"
   >
+    {icon}
+  </Icon>
 </button>
 
 <style>
@@ -97,7 +99,7 @@
   }
   button:hover {
     background-color: lch(from var(--color-primary) calc(l - 10) c h);
-    color: white;
+    color: var(--color-text-inverse);
   }
   .size-sm {
     --btnicon-width: 1.5rem;

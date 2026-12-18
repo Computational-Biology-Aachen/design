@@ -513,7 +513,7 @@
     gap: var(--dbr-box-gap);
     z-index: 2;
     box-shadow: var(--shadow-md);
-    border: 1px solid #d0d0d0;
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-lg);
     background-color: var(--color-surface);
     padding: var(--dbr-box-padding);
@@ -550,12 +550,12 @@
     background-color: var(--color-surface);
     width: 1.5rem;
     height: 1.5rem;
-    color: black;
+    color: var(--color-ink);
     font-size: var(--text-callout);
   }
   button.close:hover {
     background-color: lch(from var(--color-surface) calc(l - 10) c h);
-    color: white;
+    color: var(--color-text-inverse);
   }
 
   .resize-handle {
@@ -569,7 +569,7 @@
     cursor: ew-resize;
     border: var(--border);
     border-radius: var(--radius-lg);
-    background: rgba(120, 120, 120, 0.35);
+    background: var(--color-handle);
     width: 18px;
     height: 18px;
   }
@@ -588,7 +588,7 @@
     z-index: 3;
     border: var(--border-dashed);
     border-radius: var(--radius-lg);
-    background: rgba(160, 160, 160, 0.1);
+    background: var(--color-placeholder);
     pointer-events: none;
   }
 
@@ -604,7 +604,7 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     padding: 10px 16px;
-    color: #1f1f1f;
+    color: var(--color-text-strong);
     text-align: center;
   }
 

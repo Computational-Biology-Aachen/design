@@ -76,7 +76,7 @@
   class="box"
   style:background-image={`linear-gradient(
 			to bottom,
-			rgba(245, 246, 252, 0.52),
+			color-mix(in srgb, var(--color-veil) 52%, transparent),
 			color-mix(in srgb, var(--color-primary) 73%, transparent)
 		), url(${src})`}
 >

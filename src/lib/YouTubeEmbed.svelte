@@ -61,7 +61,7 @@
     --youtube-border-radius: var(--radius-md);
     --youtube-aspect-ratio: 16 / 9;
     border-radius: var(--youtube-border-radius);
-    background: #000;
+    background: var(--color-media-bg);
     aspect-ratio: var(--youtube-aspect-ratio);
     width: 100%;
     overflow: hidden;

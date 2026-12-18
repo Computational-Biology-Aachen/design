@@ -88,7 +88,7 @@
     flex-direction: column;
     justify-content: end;
     transition: transform var(--transition-lift);
-    background-color: white;
+    background-color: var(--color-surface);
     isolation: isolate;
     width: 100%;
     min-height: var(--card-publication-main-min-height);
@@ -115,8 +115,8 @@
     inset: 0;
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.3) 0%,
-      rgba(255, 255, 255, 0.5) 100%
+      color-mix(in srgb, var(--color-surface) 30%, transparent) 0%,
+      color-mix(in srgb, var(--color-surface) 50%, transparent) 100%
     );
     content: "";
   }

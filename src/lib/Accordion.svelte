@@ -81,8 +81,10 @@
       >
         <Icon
           color="inherit"
-          fontSize="inherit">{open ? "expand_less" : "expand_more"}</Icon
+          fontSize="inherit"
         >
+          {open ? "expand_less" : "expand_more"}
+        </Icon>
       </span>
     {/if}
   </summary>
@@ -205,7 +207,7 @@
     background-color: var(--color-primary);
     width: var(--acc-icon-size);
     height: var(--acc-icon-size);
-    color: white;
+    color: var(--color-text-inverse);
     font-size: 1.33rem;
   }
 

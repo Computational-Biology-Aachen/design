@@ -94,7 +94,7 @@
       transform: translateY(-3px);
     }
     box-shadow:
-      2px 5px 12px 0 rgba(0, 0, 0, 0.15),
+      2px 5px 12px 0 var(--shadow-color-lg),
       var(--shadow-primary);
     color: var(--color-primary);
 
@@ -138,7 +138,7 @@
   }
 
   .fallback span {
-    color: rgba(255, 255, 255, 0.85);
+    color: color-mix(in srgb, var(--color-text-inverse) 85%, transparent);
     font-size: var(--card-model-fallback-icon-size);
   }
 

@@ -132,7 +132,7 @@
     padding: var(--table-alumni-td-padding);
   }
   .card {
-    box-shadow: 0px 18px 36px -18px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 18px 36px -18px var(--shadow-color);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: var(--table-alumni-card-padding);

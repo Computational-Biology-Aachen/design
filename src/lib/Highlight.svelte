@@ -38,6 +38,6 @@
 <style>
   mark {
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-text-inverse);
   }
 </style>

@@ -84,7 +84,7 @@
     if (colormap === "RdBu_r") return sequential((v / limit + 1) / 2);
     const t = Math.abs(v) / limit;
     const pole = v >= 0 ? "var(--color-primary)" : "var(--color-accent)";
-    return `color-mix(in oklab, ${pole} ${(t * 100).toFixed(0)}%, #d9d9d9)`;
+    return `color-mix(in oklab, ${pole} ${(t * 100).toFixed(0)}%, var(--chart-heatmap-zero))`;
   }
 
   const format = (v: number) =>

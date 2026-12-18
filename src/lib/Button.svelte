@@ -172,7 +172,7 @@
   }
 
   .primary:hover:not(:disabled):not(.disabled) {
-    box-shadow: inset 0 0 0 10em rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 0 10em var(--color-overlay);
   }
 
   .secondary {

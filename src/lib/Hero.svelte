@@ -59,7 +59,7 @@
   style:background-image={src
     ? `linear-gradient(
       to bottom,
-      rgba(245,246,252,0.4),
+      color-mix(in srgb, var(--color-veil) 40%, transparent),
       color-mix(in srgb, var(--color-primary) 75%, transparent)
       ), url(${src})`
     : undefined}
