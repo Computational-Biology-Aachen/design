@@ -15,25 +15,31 @@
   --md: 768px;
   --lg: 1024px;
 
-  /* ── RWTH palette (raw values) ──────────────────────────── */
-  --rwth-blue: rgb(0, 84, 159);
-  --rwth-petrol: rgb(0, 97, 101);
-  --rwth-turquoise: rgb(0, 152, 161);
-  --rwth-green: rgb(87, 171, 39);
-  --rwth-light-green: rgb(189, 205, 0);
-  --rwth-yellow: rgb(255, 237, 0);
-  --rwth-orange: rgb(246, 168, 0);
-  --rwth-red: rgb(204, 7, 30);
-  --rwth-magenta: rgb(227, 0, 102);
-  --rwth-bordeaux: rgb(161, 16, 53);
-  --rwth-violet: rgb(97, 33, 88);
-  --rwth-lilac: rgb(122, 111, 172);
+  /* ── Colour scheme ────────────────────────────────────────
+   * Every colour token is light-dark(<light>, <dark>) (or an alias of one).
+   * Light is the default; opt into dark mode on :root with
+   * `color-scheme: light dark` (follow the OS) or `dark` (own toggle). */
+  color-scheme: light;
 
-  /* ── greys ──────────────────────────── */
-  --slate-50: rgb(226 232 240);
-  --slate-400: rgb(148 163 184);
-  --slate-500: rgb(100 116 139);
-  --slate: rgb(15 23 42);
+  /* ── RWTH palette (raw values) ──────────────────────────── */
+  --rwth-blue: light-dark(rgb(0, 84, 159), #2b72c0);
+  --rwth-petrol: light-dark(rgb(0, 97, 101), #469397);
+  --rwth-turquoise: light-dark(rgb(0, 152, 161), #36b1ba);
+  --rwth-green: light-dark(rgb(87, 171, 39), #70c546);
+  --rwth-light-green: light-dark(rgb(189, 205, 0), #d6e83d);
+  --rwth-yellow: light-dark(rgb(255, 237, 0), #fff9b1);
+  --rwth-orange: light-dark(rgb(246, 168, 0), #ffc97b);
+  --rwth-red: light-dark(rgb(204, 7, 30), #f84645);
+  --rwth-magenta: light-dark(rgb(227, 0, 102), #fe3d7e);
+  --rwth-bordeaux: light-dark(rgb(161, 16, 53), #c73d53);
+  --rwth-violet: light-dark(rgb(97, 33, 88), #9c5790);
+  --rwth-lilac: light-dark(rgb(122, 111, 172), #9287c6);
+
+  /* ── greys (inverted in dark mode) ──────────────────────────── */
+  --slate-50: light-dark(rgb(226 232 240), rgb(39 45 56));
+  --slate-400: light-dark(rgb(148 163 184), rgb(100 116 139));
+  --slate-500: light-dark(rgb(100 116 139), rgb(148 163 184));
+  --slate: light-dark(rgb(15 23 42), rgb(226 232 240));
 
   /* ── Brand colors in order, e.g. for plots ───────────────── */
   --color-c1: var(--rwth-petrol);
@@ -44,17 +50,83 @@
   /* ── Semantic colors ─────────────────────────────────────── */
   --color-primary: var(--rwth-petrol);
   --color-accent: var(--rwth-orange);
-  --color-bg: #f6f6f8;
-  --color-surface: #ffffff;
-  --color-border: #dde1e9;
-  --color-text: #1a1d23;
-  --color-text-muted: #676b77;
-  --color-text-inverse: #ffffff;
+  --color-bg: light-dark(#f6f6f8, #121417);
+  --color-surface: light-dark(#ffffff, #1b1e24);
+  --color-border: light-dark(#dde1e9, #333844);
+  --color-border-strong: light-dark(#d0d0d0, #454b57);
+  --color-border-dashed: light-dark(
+    rgba(90, 90, 90, 0.8),
+    rgba(160, 160, 160, 0.8)
+  );
+  --color-text: light-dark(#1a1d23, #e6e8ec);
+  --color-text-strong: light-dark(#1f1f1f, #f0f1f4);
+  --color-text-muted: light-dark(#676b77, #9ba0ab);
+  --color-text-inverse: light-dark(#ffffff, #121417);
+  --color-ink: light-dark(#000000, #e6e8ec);
   --color-danger: var(--rwth-red);
 
+  /* Translucent overlays: hover darkening, spinner tracks, drag handles */
+  --color-overlay: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+  --color-handle: light-dark(
+    rgba(120, 120, 120, 0.35),
+    rgba(160, 160, 160, 0.45)
+  );
+  --color-placeholder: light-dark(
+    rgba(160, 160, 160, 0.1),
+    rgba(160, 160, 160, 0.15)
+  );
+  /* Pale veil over hero photos, under the primary gradient */
+  --color-veil: light-dark(rgb(245, 246, 252), rgb(18, 20, 23));
+  /* Letterbox behind embedded media; black in both schemes */
+  --color-media-bg: light-dark(#000000, #000000);
+
   /* Scrims — translucent black overlays for legibility over photos/backdrops */
-  --scrim-caption: rgba(0, 0, 0, 0.7);
-  --scrim-backdrop: rgba(0, 0, 0, 0.5);
+  --scrim-caption: light-dark(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+  --scrim-backdrop: light-dark(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6));
+
+  /* ── Charts ──────────────────────────────────────────────────
+   * Light values are Chart.js's own defaults, so light charts are unchanged.
+   * --chart-1…10 is the default series cycle (matplotlib tab10 in light, a
+   * lighter variant of each in dark, every one ≥ 3:1 on --color-bg). */
+  --chart-text: light-dark(#666666, #b4b8c1);
+  --chart-grid: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
+  --chart-grid-faint: light-dark(
+    rgba(0, 0, 0, 0.05),
+    rgba(255, 255, 255, 0.06)
+  );
+  --chart-label: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.6));
+  --chart-tooltip-bg: light-dark(rgba(0, 0, 0, 0.8), rgba(230, 232, 236, 0.92));
+  --chart-tooltip-text: light-dark(#ffffff, #121417);
+  --chart-1: light-dark(#1f77b4, #3d90ce);
+  --chart-2: light-dark(#ff7f0e, #feab77);
+  --chart-3: light-dark(#2ca02c, #4aba48);
+  --chart-4: light-dark(#d62728, #f34841);
+  --chart-5: light-dark(#9467bd, #ad7fd7);
+  --chart-6: light-dark(#8c564b, #a56d61);
+  --chart-7: light-dark(#e377c2, #ff90dc);
+  --chart-8: light-dark(#7f7f7f, #979797);
+  --chart-9: light-dark(#bcbd22, #d5d747);
+  --chart-10: light-dark(#17becf, #45d8e9);
+  /* SimChart: current run and previous (reference) run */
+  --chart-sim: light-dark(#ff4b4b, #fe857d);
+  --chart-sim-ref: light-dark(rgba(255, 75, 75, 0.5), rgba(254, 133, 125, 0.5));
+  /* HeatmapChart: colour of zero on the diverging scale */
+  --chart-heatmap-zero: light-dark(#d9d9d9, #3a3f48);
+
+  /* Shadow colours (dark mode needs stronger, pure-black shadows) */
+  --shadow-color-sm: light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
+  --shadow-color: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.45));
+  --shadow-color-lg: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5));
+  --shadow-color-strong: light-dark(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+  --shadow-color-tint: light-dark(rgba(50, 50, 93, 0.25), rgba(0, 0, 0, 0.5));
+  --shadow-color-tint-strong: light-dark(
+    rgba(50, 50, 93, 0.4),
+    rgba(0, 0, 0, 0.6)
+  );
+  --shadow-color-primary: light-dark(
+    rgb(0 97 101 / 40%),
+    rgb(70 147 151 / 35%)
+  );
 
   /* ── Typography ──────────────────────────────────────────── */
   font-size: 16px;
@@ -101,15 +173,15 @@
   --radius-full: 9999px;
 
   /* ── Shadows ─────────────────────────────────────────────── */
-  --shadow-sm: 1px 1px 3px 0 rgba(0, 0, 0, 0.08);
-  --shadow-md: 2px 2px 6px 0 rgba(0, 0, 0, 0.1);
-  --shadow-primary: 2px 2px 6px 0 rgb(0 97 101 / 40%);
+  --shadow-sm: 1px 1px 3px 0 var(--shadow-color-sm);
+  --shadow-md: 2px 2px 6px 0 var(--shadow-color);
+  --shadow-primary: 2px 2px 6px 0 var(--shadow-color-primary);
 
   /* ── Borders ─────────────────────────────────────────────── */
   --border: 1px solid var(--color-border);
   --border-transparent: 1px solid transparent;
   --border-primary: 1px solid var(--color-primary);
-  --border-dashed: 2px dashed rgba(90, 90, 90, 0.8);
+  --border-dashed: 2px dashed var(--color-border-dashed);
   --border-heavy: 2px solid var(--slate);
 
   /* ── Layout ──────────────────────────────────────────────── */
@@ -122,6 +194,13 @@
 
   /* Icon chevron for dropdown */
   --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+/* Print is always light, whatever the screen scheme. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
 }
 
 *,
