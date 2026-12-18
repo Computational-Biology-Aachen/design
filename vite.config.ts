@@ -34,5 +34,10 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // Keep light-dark() as is: lowered for older browsers, it only follows
+    // prefers-color-scheme and ignores the showcase's scheme switch.
+    cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"],
+  },
   server: { port: 5173, strictPort: true },
 });

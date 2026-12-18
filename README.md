@@ -63,6 +63,8 @@ Every colour token is `light-dark(<light>, <dark>)`. `tokens.css` sets `:root { 
 }
 ```
 
+A site with its own scheme toggle (setting `color-scheme` on `:root`) needs `build: { cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"] }` in `vite.config.ts`: Vite's default CSS target lowers `light-dark()` to variables that only follow `prefers-color-scheme`, so the toggle would do nothing.
+
 Print is always light. The Chart.js components (`LineChart`, `PlotChart`, `SimChart`, `StackedBarChart`) resolve the tokens themselves (`src/lib/chartTheme.ts`) and re-theme on a change of the OS preference, on entering or leaving print, or on a change of `:root`'s `style`/`class`/`data-theme` or `<meta name="color-scheme">`. Series colours given as props are drawn as given; `--chart-1` … `--chart-10` is the default cycle.
 
 ## Consumers
