@@ -555,7 +555,8 @@
   }
   button.close:hover {
     background-color: lch(from var(--color-surface) calc(l - 10) c h);
-    color: var(--color-text-inverse);
+    /* Light keeps its white glyph; dark needs light text on the dark hover. */
+    color: light-dark(var(--color-text-inverse), var(--color-text));
   }
 
   .resize-handle {
