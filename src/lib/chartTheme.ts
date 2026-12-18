@@ -113,12 +113,16 @@ export function applyChartTheme(
 
 /**
  * Calls `onChange` whenever the used colour scheme may have changed: the OS
- * preference, or `color-scheme` set on `:root` through its `style`, `class`
- * or `data-theme`, or through `<meta name="color-scheme">`.
+ * preference, entering or leaving print (which forces light), or
+ * `color-scheme` set on `:root` through its `style`, `class` or `data-theme`,
+ * or through `<meta name="color-scheme">`.
  */
 export function watchColorScheme(onChange: () => void): () => void {
-  const media = matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener("change", onChange);
+  const queries = [
+    matchMedia("(prefers-color-scheme: dark)"),
+    matchMedia("print"),
+  ];
+  for (const query of queries) query.addEventListener("change", onChange);
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, {
     attributes: true,
@@ -131,7 +135,7 @@ export function watchColorScheme(onChange: () => void): () => void {
     attributeFilter: ["content"],
   });
   return () => {
-    media.removeEventListener("change", onChange);
+    for (const query of queries) query.removeEventListener("change", onChange);
     observer.disconnect();
   };
 }
@@ -162,7 +166,8 @@ export function chartTheme(
         applyChartTheme(chart.config.options ?? {}, next, current);
         restyle?.(next, current);
         current = next;
-        chart.update();
+        // No animation: a print snapshot is taken right after this.
+        chart.update("none");
       });
     },
     afterDestroy() {
