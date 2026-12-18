@@ -18,6 +18,7 @@
 -->
 <script lang="ts">
   import Chart from "chart.js/auto";
+  import { chartTheme, readChartTheme } from "./chartTheme";
   import type { Attachment } from "svelte/attachments";
 
   let {
@@ -41,6 +42,7 @@
   const draw: Attachment = (canvas) => {
     const chart = new Chart(canvas as HTMLCanvasElement, {
       type: "bar",
+      plugins: [chartTheme(readChartTheme(canvas))],
       data: {
         labels: categories,
         datasets: stacks.map((s) => ({

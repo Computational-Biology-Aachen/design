@@ -53,6 +53,7 @@
 -->
 <script lang="ts">
   import Chart from "chart.js/auto";
+  import { chartTheme, readChartTheme, type ChartTheme } from "./chartTheme";
   import type { Attachment } from "svelte/attachments";
 
   export type PlotMarker =
@@ -188,18 +189,8 @@
     margin?: number;
   } = $props();
 
-  const DEFAULT_COLORS = [
-    "#1f77b4",
-    "#ff7f0e",
-    "#2ca02c",
-    "#d62728",
-    "#9467bd",
-    "#8c564b",
-    "#e377c2",
-    "#7f7f7f",
-    "#bcbd22",
-    "#17becf",
-  ];
+  /** Token colours, resolved when the chart is drawn (see `chartTheme`). */
+  let theme: ChartTheme;
 
   /** `color` with its opacity multiplied by `alpha`, as rgba(). */
   function withAlpha(color: string, alpha = 1): string {
@@ -279,7 +270,7 @@
         }
         ctx.fillStyle = p.color
           ? withAlpha(p.color, p.alpha ?? 1)
-          : `rgba(0, 0, 0, ${p.alpha ?? 0.1})`;
+          : withAlpha(theme.ink, p.alpha ?? 0.1);
         ctx.fillRect(left, top, right - left, bottom - top);
         if (p.edgeColor) {
           ctx.strokeStyle = p.edgeColor;
@@ -288,7 +279,7 @@
           ctx.strokeRect(left, top, right - left, bottom - top);
         }
         if (p.text) {
-          ctx.fillStyle = p.textColor ?? "#000";
+          ctx.fillStyle = p.textColor ?? theme.ink;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.font = `12px ${Chart.defaults.font.family}`;
@@ -344,7 +335,7 @@
       ctx.save();
       const stroke = (r: PlotRule) => {
         const width = r.lineWidth ?? 1.5;
-        ctx.strokeStyle = r.color ?? "#000";
+        ctx.strokeStyle = r.color ?? theme.ink;
         ctx.lineWidth = width;
         ctx.setLineDash(dashPattern(r.dash, width));
       };
@@ -402,7 +393,7 @@
           a.coords === "axes"
             ? chartArea.bottom - a.y * (chartArea.bottom - chartArea.top)
             : scales.y.getPixelForValue(a.y);
-        ctx.fillStyle = a.color ?? "#000";
+        ctx.fillStyle = a.color ?? theme.ink;
         ctx.textAlign = a.align ?? "center";
         ctx.textBaseline = "middle";
         ctx.font = `${a.bold ? "bold " : ""}${a.size ?? 12}px ${Chart.defaults.font.family}`;
@@ -450,7 +441,7 @@
     const k = series
       .slice(0, i)
       .filter((o) => !o.color && scaleId(o.axis) === scaleId(s.axis)).length;
-    return DEFAULT_COLORS[k % DEFAULT_COLORS.length];
+    return theme.series[k % theme.series.length];
   }
 
   /** The Chart.js scale a series or rule is drawn against. */
@@ -601,7 +592,8 @@
     return color ? { ...options, ticks: { ...options.ticks, color } } : options;
   }
 
-  const draw: Attachment = (canvas) => {
+  /** Chart.js datasets of `series` (plus the identity line), in `theme`'s colours. */
+  function datasetsOf() {
     const n = series.length;
     const datasets = series.map((s, i) => {
       const color = withAlpha(colorOf(s, i), s.alpha ?? 1);
@@ -651,8 +643,8 @@
         data: identity.map((v) => ({ x: v, y: v })),
         yAxisID: "y",
         showLine: true,
-        borderColor: "#000",
-        backgroundColor: "#000",
+        borderColor: theme.ink,
+        backgroundColor: theme.ink,
         borderWidth: 1,
         borderDash: [],
         pointRadius: 0,
@@ -661,11 +653,26 @@
         order: 1e9,
       });
     }
+    return datasets;
+  }
+
+  const draw: Attachment = (canvas) => {
+    theme = readChartTheme(canvas);
     const labelled = series.filter((s) => s.label).length;
     const chart = new Chart(canvas as HTMLCanvasElement, {
       type: "scatter",
-      plugins: [phaseShading, fills, errorBars, rules, texts],
-      data: { datasets },
+      plugins: [
+        chartTheme(theme, (next) => {
+          theme = next;
+          chart.data.datasets = datasetsOf();
+        }),
+        phaseShading,
+        fills,
+        errorBars,
+        rules,
+        texts,
+      ],
+      data: { datasets: datasetsOf() },
       options: {
         responsive: true,
         maintainAspectRatio: false,

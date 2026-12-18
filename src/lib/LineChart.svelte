@@ -64,6 +64,7 @@
   own header comment for the reasoning).
 -->
 <script lang="ts">
+  import { chartTheme, readChartTheme, type ChartTheme } from "./chartTheme";
   import { toStyleString } from "./utils";
   import Chart, { type ChartData } from "chart.js/auto";
   import type { Attachment } from "svelte/attachments";
@@ -129,6 +130,7 @@
   });
 
   let chartInstance = $state<Chart | null>(null);
+  let theme: ChartTheme;
   let firstDatasets: ChartData["datasets"] | null = null;
   let lastDatasets: ChartData["datasets"] | null = null;
 
@@ -217,7 +219,7 @@
 
         if (phase.label && phase.end > phase.start) {
           const midX = (xStart + xEnd) / 2;
-          ctx.fillStyle = "rgba(0,0,0,0.5)";
+          ctx.fillStyle = theme.label;
           ctx.font = "11px system-ui, sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(phase.label, midX, top + 14);
@@ -236,9 +238,15 @@
   // `lineDisplay === "current"` too) is the fix, already applied in
   // `pages/mxl-web/src/lib/LineChart.svelte`.
   const myChart: Attachment = (canvas) => {
+    theme = readChartTheme(canvas);
     const chart = new Chart(canvas as HTMLCanvasElement, {
       type: "line",
-      plugins: [phaseShadingPlugin],
+      plugins: [
+        chartTheme(theme, (next) => {
+          theme = next;
+        }),
+        phaseShadingPlugin,
+      ],
       data: $state.snapshot(data) as ChartData,
       options: {
         responsive: true,
@@ -330,7 +338,7 @@
 
   .spinner {
     animation: spin 1s linear infinite;
-    border: 3px solid rgba(0, 0, 0, 0.1);
+    border: 3px solid var(--color-overlay);
     border-top-color: currentColor;
     border-radius: var(--radius-full);
     width: 40px;

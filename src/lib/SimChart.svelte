@@ -31,6 +31,7 @@
   ```
 -->
 <script lang="ts">
+  import { chartTheme, readChartTheme, type ChartTheme } from "./chartTheme";
   import { toStyleString } from "./utils";
   import {
     Chart,
@@ -100,8 +101,7 @@
   let canvas: HTMLCanvasElement;
   let chart: Chart | null = null;
 
-  const NEW_COLOR = "#FF4B4B";
-  const OLD_COLOR = "rgba(255, 75, 75, 0.5)";
+  let theme: ChartTheme;
 
   // Custom plugin for background phase shading + labels
   const phaseShadingPlugin = {
@@ -128,7 +128,7 @@
 
         if (phase.label && phase.end > phase.start) {
           const midX = (xStart + xEnd) / 2;
-          ctx.fillStyle = "rgba(0,0,0,0.5)";
+          ctx.fillStyle = theme.label;
           ctx.font = "11px system-ui, sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(phase.label, midX, top + 14);
@@ -148,8 +148,8 @@
         label: "New",
         data,
         parsing: false as const,
-        borderColor: NEW_COLOR,
-        backgroundColor: NEW_COLOR,
+        borderColor: theme.sim,
+        backgroundColor: theme.sim,
         borderWidth: 2,
         pointRadius: showLine ? 0 : 4,
         pointHoverRadius: 4,
@@ -164,8 +164,8 @@
         label: "Old",
         data,
         parsing: false as const,
-        borderColor: OLD_COLOR,
-        backgroundColor: OLD_COLOR,
+        borderColor: theme.simRef,
+        backgroundColor: theme.simRef,
         borderWidth: 2,
         pointRadius: showLine ? 0 : 4,
         pointHoverRadius: 4,
@@ -189,10 +189,19 @@
     if (chart) chart.destroy();
 
     const xMax = getXMax();
+    theme = readChartTheme(canvas);
 
     chart = new Chart(canvas, {
       type: "line",
-      plugins: [phaseShadingPlugin],
+      plugins: [
+        chartTheme(theme, (next) => {
+          theme = next;
+          const y = chart?.config.options?.scales?.y;
+          if (y?.grid) y.grid.color = next.gridFaint;
+          if (chart) chart.data.datasets = buildDatasets();
+        }),
+        phaseShadingPlugin,
+      ],
       data: { datasets: buildDatasets() },
       options: {
         animation: false,
@@ -225,7 +234,7 @@
             type: "linear",
             title: { display: !!yLabel, text: yLabel },
             border: { display: true },
-            grid: { color: "rgba(0,0,0,0.05)" },
+            grid: { color: theme.gridFaint },
           },
         },
         plugins: {
