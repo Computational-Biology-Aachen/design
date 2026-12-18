@@ -25,6 +25,7 @@ npm run watch        # svelte-package in watch mode (for live editing while a co
 npm run build        # vite build + prepack → dist/
 npm run preview      # preview the build
 npm run check        # TypeScript + Svelte type checking
+npm run test         # vitest (tests/)
 ```
 
 Everything inside `src/lib` is the published library; `src/routes` is a local preview app.
@@ -51,6 +52,18 @@ In `app.css`:
 ```css
 @import "@computational-biology-aachen/design/tokens.css";
 ```
+
+### Dark mode
+
+Every colour token is `light-dark(<light>, <dark>)`. `tokens.css` sets `:root { color-scheme: light }`, so a site stays light until it opts in on its own `:root`:
+
+```css
+:root {
+  color-scheme: light dark; /* follow the OS; or `dark` / `light` from a toggle */
+}
+```
+
+Print is always light. The Chart.js components (`LineChart`, `PlotChart`, `SimChart`, `StackedBarChart`) resolve the tokens themselves (`src/lib/chartTheme.ts`) and re-theme on a change of the OS preference or of `:root`'s `style`/`class`/`data-theme` or `<meta name="color-scheme">`. Series colours given as props are drawn as given; `--chart-1` … `--chart-10` is the default cycle.
 
 ## Consumers
 
