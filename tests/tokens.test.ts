@@ -175,7 +175,7 @@ describe("tokens.css", () => {
   it("defaults to light and prints light", () => {
     expect(CURRENT).toMatch(/:root\s*{[^}]*color-scheme:\s*light;/);
     expect(CURRENT).toMatch(
-      /@media print\s*{\s*:root\s*{\s*color-scheme:\s*light;\s*}\s*}/,
+      /@media print\s*{\s*:root\s*{\s*color-scheme:\s*light\s*!important;\s*}\s*}/,
     );
   });
 
