@@ -69,13 +69,6 @@ function normalize(value: string): string {
 const main = rootTokens(MAIN);
 const current = rootTokens(CURRENT);
 
-/** Arguments of a value that is exactly `light-dark(a, b)`, else null. */
-function lightDark(value: string): [string, string] | null {
-  if (!value.startsWith("light-dark(") || !value.endsWith(")")) return null;
-  const args = splitTop(value.slice("light-dark(".length, -1), ",");
-  return args.length === 2 ? [args[0].trim(), args[1].trim()] : null;
-}
-
 /** The token text of a single scheme: every `light-dark()` picks its branch. */
 function pick(value: string, scheme: "light" | "dark"): string {
   const at = value.indexOf("light-dark(");
@@ -112,6 +105,20 @@ function project(
     },
   );
   return pick(substituted, scheme);
+}
+
+/** `value` with every `light-dark(…)` call removed. */
+function stripLightDark(value: string): string {
+  const at = value.indexOf("light-dark(");
+  if (at < 0) return value;
+  let depth = 1;
+  let close = at + "light-dark(".length;
+  while (depth > 0) {
+    const ch = value[close++];
+    if (ch === "(") depth++;
+    if (ch === ")") depth--;
+  }
+  return stripLightDark(value.slice(0, at) + value.slice(close));
 }
 
 const LITERAL =
@@ -154,11 +161,16 @@ describe("tokens.css", () => {
     expect(current.get("--color-bg")).toBe("light-dark(#f6f6f8, #121417)");
   });
 
+  // Colours that are deliberately the same in both schemes.
+  const SCHEME_INDEPENDENT = ["--color-media-bg", "--scrim-caption"];
+
   it("gives every literal colour a light and a dark value", () => {
-    const flat = [...current].filter(
-      ([, value]) => hasLiteralColor(value) && lightDark(value) === null,
+    const outside = [...current].filter(
+      ([name, value]) =>
+        !SCHEME_INDEPENDENT.includes(name) &&
+        hasLiteralColor(stripLightDark(value)),
     );
-    expect(flat).toEqual([]);
+    expect(outside).toEqual([]);
   });
 
   it("keeps every token's light value from before dark mode", () => {

@@ -22,6 +22,7 @@ export interface ChartTheme {
   /** Default series cycle, `--chart-1` … `--chart-10`. */
   series: string[];
   sim: string;
+  /** `sim` at half alpha: SimChart's previous (reference) run. */
   simRef: string;
 }
 
@@ -36,8 +37,13 @@ const TOKENS = {
   tooltipBg: "var(--chart-tooltip-bg)",
   tooltipText: "var(--chart-tooltip-text)",
   sim: "var(--chart-sim)",
-  simRef: "var(--chart-sim-ref)",
 } as const;
+
+/** `rgb(r, g, b)` as `rgba(r, g, b, alpha)`; other colours unchanged. */
+function withAlpha(color: string, alpha: number): string {
+  const m = color.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+  return m ? `rgba(${m[1]}, ${m[2]}, ${m[3]}, ${alpha})` : color;
+}
 
 /** Resolves CSS colours as they would be used at `el`, as `rgb()`/`rgba()`. */
 export function resolveColors(el: Element, colors: string[]): string[] {
@@ -57,11 +63,12 @@ export function resolveColors(el: Element, colors: string[]): string[] {
 export function readChartTheme(el: Element): ChartTheme {
   const keys = Object.keys(TOKENS) as Array<keyof typeof TOKENS>;
   const values = resolveColors(el, [...keys.map((k) => TOKENS[k]), ...SERIES]);
+  const tokens = Object.fromEntries(
+    keys.map((k, i) => [k, values[i]]),
+  ) as Record<keyof typeof TOKENS, string>;
   return {
-    ...(Object.fromEntries(keys.map((k, i) => [k, values[i]])) as Record<
-      keyof typeof TOKENS,
-      string
-    >),
+    ...tokens,
+    simRef: withAlpha(tokens.sim, 0.5),
     series: values.slice(keys.length),
   };
 }

@@ -16,7 +16,8 @@
   --lg: 1024px;
 
   /* ── Colour scheme ────────────────────────────────────────
-   * Every colour token is light-dark(<light>, <dark>) (or an alias of one).
+   * Every colour token is light-dark(<light>, <dark>) (or an alias of one),
+   * except the few that are the same in both schemes (media letterbox, caption scrim).
    * Light is the default; opt into dark mode on :root with
    * `color-scheme: light dark` (follow the OS) or `dark` (own toggle). */
   color-scheme: light;
@@ -78,10 +79,10 @@
   /* Pale veil over hero photos, under the primary gradient */
   --color-veil: light-dark(rgb(245, 246, 252), rgb(18, 20, 23));
   /* Letterbox behind embedded media; black in both schemes */
-  --color-media-bg: light-dark(#000000, #000000);
+  --color-media-bg: #000000;
 
   /* Scrims — translucent black overlays for legibility over photos/backdrops */
-  --scrim-caption: light-dark(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+  --scrim-caption: rgba(0, 0, 0, 0.7);
   --scrim-backdrop: light-dark(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6));
 
   /* ── Charts ──────────────────────────────────────────────────
@@ -107,26 +108,13 @@
   --chart-8: light-dark(#7f7f7f, #979797);
   --chart-9: light-dark(#bcbd22, #d5d747);
   --chart-10: light-dark(#17becf, #45d8e9);
-  /* SimChart: current run and previous (reference) run */
+  /* SimChart: current run (the previous run is drawn at half alpha) */
   --chart-sim: light-dark(#ff4b4b, #fe857d);
-  --chart-sim-ref: light-dark(rgba(255, 75, 75, 0.5), rgba(254, 133, 125, 0.5));
   /* HeatmapChart: colour of zero on the diverging scale */
   --chart-heatmap-zero: light-dark(#d9d9d9, #3a3f48);
 
-  /* Shadow colours (dark mode needs stronger, pure-black shadows) */
-  --shadow-color-sm: light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
+  /* Shadow colour (dark mode needs stronger, pure-black shadows) */
   --shadow-color: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.45));
-  --shadow-color-lg: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5));
-  --shadow-color-strong: light-dark(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
-  --shadow-color-tint: light-dark(rgba(50, 50, 93, 0.25), rgba(0, 0, 0, 0.5));
-  --shadow-color-tint-strong: light-dark(
-    rgba(50, 50, 93, 0.4),
-    rgba(0, 0, 0, 0.6)
-  );
-  --shadow-color-primary: light-dark(
-    rgb(0 97 101 / 40%),
-    rgb(70 147 151 / 35%)
-  );
 
   /* ── Typography ──────────────────────────────────────────── */
   font-size: 16px;
@@ -173,9 +161,19 @@
   --radius-full: 9999px;
 
   /* ── Shadows ─────────────────────────────────────────────── */
-  --shadow-sm: 1px 1px 3px 0 var(--shadow-color-sm);
+  --shadow-sm: 1px 1px 3px 0 light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
   --shadow-md: 2px 2px 6px 0 var(--shadow-color);
-  --shadow-primary: 2px 2px 6px 0 var(--shadow-color-primary);
+  --shadow-lg: 2px 5px 12px 0
+    light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5));
+  --shadow-primary: 2px 2px 6px 0
+    light-dark(rgb(0 97 101 / 40%), rgb(70 147 151 / 35%));
+  /* Two-layer card lift (Card, CardPublication, CardSoftware) */
+  --shadow-card:
+    0px 18px 36px -18px var(--shadow-color),
+    0px 30px 45px -30px light-dark(rgba(50, 50, 93, 0.25), rgba(0, 0, 0, 0.5));
+  --shadow-card-hover:
+    0px 18px 36px -18px light-dark(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+    0px 30px 45px -30px light-dark(rgba(50, 50, 93, 0.4), rgba(0, 0, 0, 0.6));
 
   /* ── Borders ─────────────────────────────────────────────── */
   --border: 1px solid var(--color-border);

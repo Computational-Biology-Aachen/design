@@ -80,9 +80,7 @@
 
     transform: scale(1);
     transition: transform var(--transition-lift);
-    box-shadow:
-      0px 18px 36px -18px var(--shadow-color),
-      0px 30px 45px -30px var(--shadow-color-tint);
+    box-shadow: var(--shadow-card);
     /* cursor: pointer; */
     border-top: 8px var(--color-primary) solid;
     border-radius: var(--radius-md);
@@ -92,9 +90,7 @@
     @media (prefers-reduced-motion: no-preference) {
       transform: scale(1.03);
     }
-    box-shadow:
-      0px 18px 36px -18px var(--shadow-color-strong),
-      0px 30px 45px -30px var(--shadow-color-tint-strong);
+    box-shadow: var(--shadow-card-hover);
   }
   .inner {
     --card-inner-padding: 2rem 0;
